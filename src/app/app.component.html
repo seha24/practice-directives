@@ -15,7 +15,7 @@
     <p>Only admin should see!</p>
   </ng-template> -->
 
-  <p *appAuth="'admin'" class="protected-content admin">
+  <p *appAuth="'admin'" appLog class="protected-content admin">
     Only admin should see this!
   </p>
 
