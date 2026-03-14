@@ -1,4 +1,4 @@
-import { Directive, input } from '@angular/core';
+import { Directive, ElementRef, inject, input } from '@angular/core';
 
 @Directive({
   selector: 'a[appSafeLink]',
@@ -10,6 +10,8 @@ import { Directive, input } from '@angular/core';
 export class SafeLinkDirective {
   queryParam = input<string>('myapp', { alias: 'appSafeLink' });
 
+  private hostElement = inject<ElementRef<HTMLAnchorElement>>(ElementRef);
+
   constructor() {
     console.log('SafeLinkDirective is active!');
   }
@@ -17,9 +19,17 @@ export class SafeLinkDirective {
   onConfirmLeavePage(event: MouseEvent) {
     const wantsToLeave = window.confirm('Do you want to leave the app?');
 
+    // if (wantsToLeave) {
+    //   const address = (event.target as HTMLAnchorElement).href;
+    //   (event.target as HTMLAnchorElement).href =
+    //     address + `?from=${this.queryParam()}`;
+    //   return;
+    // }
+
     if (wantsToLeave) {
-      const address = (event.target as HTMLAnchorElement).href;
-      (event.target as HTMLAnchorElement).href =
+      const address = this.hostElement.nativeElement.href;
+
+      this.hostElement.nativeElement.href =
         address + `?from=${this.queryParam()}`;
       return;
     }
